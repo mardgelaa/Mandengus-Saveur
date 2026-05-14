@@ -2,6 +2,8 @@ import Image from "next/image"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { Flame } from "lucide-react"
+import { CartButton } from "@/components/cart-button"
+import { MenuItemCard } from "@/components/menu-item-card"
 
 const menuCategories = [
   {
@@ -58,7 +60,7 @@ export default function MenuPage() {
   return (
     <main className="min-h-screen">
       <Navigation />
-      
+ 
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 bg-green-dark">
         <div className="absolute inset-0 opacity-10">
@@ -72,12 +74,12 @@ export default function MenuPage() {
             Notre Carte
           </h1>
           <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto font-light">
-            Des plats authentiques préparés avec des ingrédients frais et une passion 
+            Des plats authentiques préparés avec des ingrédients frais et une passion
             pour les saveurs traditionnelles du Cameroun.
           </p>
         </div>
       </section>
-
+ 
       {/* Menu Categories */}
       <section className="py-20 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -95,40 +97,26 @@ export default function MenuPage() {
                 </h2>
                 <p className="text-muted-foreground text-lg">{category.description}</p>
               </div>
-
+ 
               {/* Menu Items Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {category.items.map((item, itemIndex) => (
-                  <div 
-                    key={itemIndex}
-                    className={`p-6 rounded-lg border transition-all hover:shadow-lg ${
-                      item.highlight 
-                        ? "bg-primary/5 border-primary/20 hover:border-primary/40" 
-                        : "bg-card border-border hover:border-primary/20"
-                    }`}
-                  >
-                    <div className="flex justify-between items-start mb-2">
-                      <h3 className="text-xl font-semibold text-foreground flex items-center gap-2">
-                        {item.name}
-                        {item.highlight && (
-                          <span className="text-xs bg-accent text-accent-foreground px-2 py-0.5 rounded-full font-medium">
-                            Populaire
-                          </span>
-                        )}
-                      </h3>
-                      <span className="text-lg font-semibold text-primary whitespace-nowrap ml-4">
-                        {item.price}
-                      </span>
-                    </div>
-                    <p className="text-muted-foreground">{item.description}</p>
-                  </div>
+                  <MenuItemCard
+                    key={item.id ?? `${categoryIndex}-${itemIndex}`}
+                    id={item.id ?? `${categoryIndex}-${itemIndex}`}
+                    name={item.name}
+                    price={item.price}
+                    description={item.description}
+                    highlight={item.highlight}
+                    category={category.title}
+                  />
                 ))}
               </div>
             </div>
           ))}
         </div>
       </section>
-
+ 
       {/* Info Section */}
       <section className="py-16 bg-secondary/30">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -137,17 +125,23 @@ export default function MenuPage() {
               Informations Livraison
             </h3>
             <p className="text-muted-foreground text-lg mb-6">
-              Frais de livraison : <span className="text-accent font-semibold">5€ à 10€</span> selon proximité
+              Frais de livraison :{" "}
+              <span className="text-accent font-semibold">5€ à 10€</span> selon proximité
             </p>
             <p className="text-muted-foreground">
-              Les accompagnements sont inclus avec les plats principaux. 
+              Les accompagnements sont inclus avec les plats principaux.
               Contactez-nous pour toute demande spéciale.
             </p>
           </div>
         </div>
       </section>
-
+ 
       <Footer />
+ 
+      {/* Floating cart button */}
+      <div className="fixed bottom-6 right-6 z-50">
+        <CartButton />
+      </div>
     </main>
   )
 }
